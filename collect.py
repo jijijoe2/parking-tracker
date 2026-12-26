@@ -44,6 +44,8 @@ def main():
     req = urllib.request.Request(URL, headers={"User-Agent": "parking-tracker/1.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
         page = r.read().decode("utf-8")
+        print("cache:", {k: v for k, v in r.headers.items() if k.lower() in
+                         ("age", "cache-control", "cf-cache-status", "x-vercel-cache", "x-nextjs-cache", "x-cache", "last-modified", "date")})
     when, free = parse(page, now)
     print(when.isoformat(), free, "missing:", sorted(set(TOTALS) - set(free)))
     if not free:
